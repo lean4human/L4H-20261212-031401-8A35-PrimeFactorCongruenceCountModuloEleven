@@ -24,6 +24,30 @@
           "value": "这道题考察正整数与其按重数计算的质因子个数模十一同余时，从指定阈值起，计数是否始终严格超过实数上界的十一分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and the integer upper counting endpoint are included. The prime factor count of one is zero, and the comparison stays strict for every real cutoff.",
+        "correspondence": {
+          "conclusion": "For each admissible real cutoff, the congruence count strictly exceeds one eleventh of the cutoff.",
+          "correspondence": "The natural floor captures exactly the integer endpoints for the finite count. Integer divisibility implements the congruence and the count is cast to the reals.",
+          "definitions": "The abstract defines the total number of prime factors with multiplicity, which agrees with the length of the Lean prime factor list.",
+          "hypotheses": "The sole variable hypothesis is that the real cutoff lies at or above the threshold tabulated for modulus eleven.",
+          "reviewer": "site-review-987JrRrinV5ASYRU76GATFnaEF81u1Xp5kYyaYr2Muo",
+          "scope": "The table explicitly states the modulus-eleven subcase of Sun’s conjecture, with its own constant and quantified strict inequality.",
+          "source_statement": "Sun’s Conjecture One dot Two on page eight gives a strict count bound for each listed modulus and a particular cutoff threshold for each modulus."
+        },
+        "dependencies": "The proposition uses Mathlib for real numbers, the natural floor, finite intervals, prime factor lists, and integer divisibility.",
+        "domains": "The cutoff is real. The counted objects are positive natural numbers, the congruence is expressed using integers, and the comparison is over real numbers.",
+        "evidence": {
+          "audit_sha256": "1ec7191e538617ef88ed02b69d64fada40b79c2dc8539dd62f1974619bf25a50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17dc74dfe4c8219db31e02e3c744e4785794b58077dbc14714d00d9578e2db39"
+        },
+        "nonvacuity": "The real threshold itself is admissible. The counted domain is finite at each cutoff and includes qualifying positive integers such as twenty-three.",
+        "preparer": "site-publication-80610f85dfe3f6ca1198f719e60ee5a267d96378",
+        "reviewer": "site-review-987JrRrinV5ASYRU76GATFnaEF81u1Xp5kYyaYr2Muo",
+        "source_sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75",
+        "target_digest": "584e81714446c0e4cd18031b875521c75ecfd821352cd13e1b2b35e6c10c36ce"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "80610f85dfe3f6ca1198f719e60ee5a267d96378",
         "sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "584e81714446c0e4cd18031b875521c75ecfd821352cd13e1b2b35e6c10c36ce"
     }
   }

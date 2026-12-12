@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold itself and nonintegral cutoffs above it are included in the universal quantifier.",
+      "clause": "real-cutoff",
+      "conclusion": "Every real cutoff satisfying the threshold hypothesis is subject to the strict counting inequality.",
+      "definitions": "The cutoff bounds the integers being counted, and its full real value is used in the comparison.",
+      "dependencies": "Real order gives the domain of the hypothesis. The positive cutoff is compatible with the natural floor used in the count.",
+      "hypotheses": "The table gives four million forty thousand three hundred eighty-nine for modulus eleven. The Lean hypothesis includes equality.",
+      "nonvacuity": "The threshold is a real number satisfying its own lower bound, and all larger real cutoffs are admissible.",
+      "quantifiers": "The source says for all cutoffs at or above its tabulated threshold. The Lean binder ranges over every real cutoff.",
+      "scope_and_credit": "The threshold is from Sun’s table in the modulus-eleven case of Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval starts at one and includes the upper endpoint at integral cutoffs. The unit has zero prime factors and fails the divisibility test.",
+      "clause": "congruence-count",
+      "conclusion": "The filter retains precisely the positive integers whose difference from their prime factor count is divisible by eleven.",
+      "definitions": "List length counts repeated prime factors. Lean casts both terms to integers before taking their difference and testing divisibility.",
+      "dependencies": "The correspondence uses the natural floor of a real number, the prime factor list with multiplicities, and integer divisibility.",
+      "hypotheses": "The positive cutoff makes the natural closed interval up to its floor enumerate exactly the positive integers bounded above by that cutoff.",
+      "nonvacuity": "Twenty-three lies in every admissible interval. Its one prime factor gives a difference of twenty-two, which is divisible by eleven.",
+      "quantifiers": "For each admissible cutoff, the finite interval enumerates all positive integers up to that cutoff before the filter is applied.",
+      "scope_and_credit": "Sun defines the prime factor count with multiplicity in the abstract and uses it for the congruence count on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the comparison. At fractional cutoffs the count stays constant until the next integer, while one eleventh of the cutoff varies.",
+      "clause": "strict-real-comparison",
+      "conclusion": "Lean places one eleventh of the cutoff on the left of strict less-than, so the count strictly exceeds that amount as in the source.",
+      "definitions": "The finite cardinality counts qualifying positive integers, and its real cast enables comparison with one eleventh of the real cutoff.",
+      "dependencies": "The cardinality of the filtered interval is cast to the reals before comparison with the real quotient.",
+      "hypotheses": "The modulus is fixed to eleven, and the inequality uses the same real cutoff as the quantifier.",
+      "nonvacuity": "The admissible cutoffs include the stated endpoint and every larger real cutoff, and the finite count exists at each cutoff.",
+      "quantifiers": "The strict inequality is the consequent for every real cutoff satisfying the threshold hypothesis.",
+      "scope_and_credit": "Sun’s modulus-eleven case asks for strictly positive deviation from one eleventh of the cutoff. His separately stated modulus-four case asks for strictly negative deviation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17dc74dfe4c8219db31e02e3c744e4785794b58077dbc14714d00d9578e2db39",
+  "repository": "lean4human/L4H-20261212-031401-8A35-PrimeFactorCongruenceCountModuloEleven",
+  "reviewer_operation": "site-review-987JrRrinV5ASYRU76GATFnaEF81u1Xp5kYyaYr2Muo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s abstract specifies prime factor multiplicity. Page eight gives the counting condition, the strict greater-than direction and the universal cutoff quantifier together with an explicit table entry for modulus eleven. The frozen manuscript and Lean target account for all these parts, including the inclusive threshold and comparison with the full real cutoff.",
+  "source_digest": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75",
+  "target_id": "proposition"
+}
