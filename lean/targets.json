@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031401-8A35-PrimeFactorCongruenceCountModuloEleven",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every real number $x\\ge 4{,}040{,}389$ the following strict inequality holds?\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}\\colon k\\le x,\\ 11\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\} > \\frac{x}{11}.\n$$",
+          "title": "Sun’s counting conjecture for integers congruent to their number of prime factors modulo eleven",
+          "value": "This question asks whether the count of integers congruent to their number of prime factors, counted with multiplicity, stays strictly above one eleventh of the real cutoff from the proposed threshold onward."
+        },
+        "zh": {
+          "statement": "是否对每个满足 $x\\ge 4{,}040{,}389$ 的实数 $x$，都有下列严格不等式？\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}\\colon k\\le x,\\ 11\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\} > \\frac{x}{11}.\n$$",
+          "title": "孙智伟关于正整数与其质因子个数模十一同余的计数猜想",
+          "value": "这道题考察正整数与其按重数计算的质因子个数模十一同余时，从指定阈值起，计数是否始终严格超过实数上界的十一分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 8, Conjecture One dot Two, the case of modulus eleven. 第八页，猜想一点二的模十一情形。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the modulus-eleven inequality on the basis of computations. 孙智伟依据计算提出模十一的猜想。",
+        "revision": "80610f85dfe3f6ca1198f719e60ee5a267d96378",
+        "sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75"
+      },
+      "state": "preparing",
+      "target_digest": "584e81714446c0e4cd18031b875521c75ecfd821352cd13e1b2b35e6c10c36ce"
+    }
+  }
 }
