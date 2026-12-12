@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every real number $x\\ge 4{,}040{,}389$ the following strict inequality holds?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (4040389 : ℝ) ≤ x →\n    x / 11 <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $k$ ranges over positive integers. The function $\\Omega(k)$ counts the prime factors of $k$ with multiplicity, so $\\Omega(1)=0$. Divisibility is in $\\mathbb{Z}$, and the count is viewed as a real number in the inequality.",
+      "id": "congruence-count",
+      "lean_fragment": "((Finset.Icc 1 ⌊x⌋₊).filter\n        (fun k : ℕ => (11 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}\\colon k\\le x,\\ 11\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\} > \\frac{x}{11}.\n$$",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 11 <\n      (((Finset.Icc 1 ⌊x⌋₊).filter\n        (fun k : ℕ => (11 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80610f85dfe3f6ca1198f719e60ee5a267d96378",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the full modulus-eleven case with its inclusive real threshold, multiplicity convention, integer divisibility, and strict comparison.",
+      "credit": "Zhi-Wei Sun proposed this modulus-eleven case in Conjecture One dot Two on page eight of his thirteenth arXiv version of On a Pair of Zeta Functions, dated October twentieth, twenty sixteen.",
+      "motivation": "Sun used computations to ask whether the count of positive integers congruent modulo eleven to their number of prime factors, counted with multiplicity, always stays strictly above one eleventh of the real cutoff from his stated threshold onward.",
+      "statement": "Is it true that for every real number $x\\ge 4{,}040{,}389$ the following strict inequality holds?\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}\\colon k\\le x,\\ 11\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\} > \\frac{x}{11}.\n$$",
+      "title": "Sun’s counting conjecture for integers congruent to their number of prime factors modulo eleven"
+    },
+    "zh": {
+      "contribution": "形式化陈述保留了模十一子问的全部条件，包括含端点的实数阈值、按重数计的质因子个数、整数整除和严格不等式。",
+      "credit": "这一模十一子问由孙智伟在二〇一六年十月二十日的《一对泽塔函数》作者第十三版第八页猜想一点二中提出。",
+      "motivation": "孙智伟依据计算提出，从给定阈值起，对每个实数截点，与自身质因子个数模十一同余的正整数个数是否始终严格超过截点的十一分之一。质因子按重数计。",
+      "statement": "是否对每个满足 $x\\ge 4{,}040{,}389$ 的实数 $x$，都有下列严格不等式？\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{\\ge 1}\\colon k\\le x,\\ 11\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\} > \\frac{x}{11}.\n$$",
+      "title": "孙智伟关于正整数与其质因子个数模十一同余的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031401-8A35-PrimeFactorCongruenceCountModuloEleven",
+  "review_scope": {
+    "boundary_cases": "The threshold and the integer upper counting endpoint are included. The prime factor count of one is zero, and the comparison stays strict for every real cutoff.",
+    "correspondence": {
+      "conclusion": "For each admissible real cutoff, the congruence count strictly exceeds one eleventh of the cutoff.",
+      "correspondence": "The natural floor captures exactly the integer endpoints for the finite count. Integer divisibility implements the congruence and the count is cast to the reals.",
+      "definitions": "The abstract defines the total number of prime factors with multiplicity, which agrees with the length of the Lean prime factor list.",
+      "hypotheses": "The sole variable hypothesis is that the real cutoff lies at or above the threshold tabulated for modulus eleven.",
+      "reviewer": "site-review-987JrRrinV5ASYRU76GATFnaEF81u1Xp5kYyaYr2Muo",
+      "scope": "The table explicitly states the modulus-eleven subcase of Sun’s conjecture, with its own constant and quantified strict inequality.",
+      "source_statement": "Sun’s Conjecture One dot Two on page eight gives a strict count bound for each listed modulus and a particular cutoff threshold for each modulus."
+    },
+    "dependencies": "The proposition uses Mathlib for real numbers, the natural floor, finite intervals, prime factor lists, and integer divisibility.",
+    "domains": "The cutoff is real. The counted objects are positive natural numbers, the congruence is expressed using integers, and the comparison is over real numbers.",
+    "nonvacuity": "The real threshold itself is admissible. The counted domain is finite at each cutoff and includes qualifying positive integers such as twenty-three.",
+    "preparer": "site-publication-80610f85dfe3f6ca1198f719e60ee5a267d96378",
+    "reviewer": "site-review-987JrRrinV5ASYRU76GATFnaEF81u1Xp5kYyaYr2Muo",
+    "source_sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75",
+    "target_digest": "584e81714446c0e4cd18031b875521c75ecfd821352cd13e1b2b35e6c10c36ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page 8, Conjecture One dot Two, the case of modulus eleven. 第八页，猜想一点二的模十一情形。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the modulus-eleven inequality on the basis of computations. 孙智伟依据计算提出模十一的猜想。",
+    "revision": "80610f85dfe3f6ca1198f719e60ee5a267d96378",
+    "sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75"
+  },
+  "source_digest": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75",
+  "sources": {
+    "README.md": {
+      "sha256": "30f93ff0d25bbb0240e0ff2d0a64d27d6f5c3579bd380b0745304e603b52fc75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ x : ℝ, (4040389 : ℝ) ≤ x →\n    x / 11 <\n      (((Finset.Icc 1 ⌊x⌋₊).filter\n        (fun k : ℕ => (11 : ℤ) ∣ (k : ℤ) - (k.primeFactorsList.length : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "584e81714446c0e4cd18031b875521c75ecfd821352cd13e1b2b35e6c10c36ce"
+  },
+  "target_id": "proposition"
+}
